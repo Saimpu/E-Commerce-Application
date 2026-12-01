@@ -19,8 +19,8 @@ public class ProductController {
     @Autowired
     ProductService service;
 
-    @RequestMapping("/")
-    public String greet(){
+    @GetMapping("/")
+    public String greet() {
         return "Hello World";
     }
     @GetMapping("/products")

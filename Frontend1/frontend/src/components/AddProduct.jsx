@@ -34,7 +34,7 @@ const AddProduct = () => {
     );
 
     axios
-      .post("http://localhost:8080/api/product", formData, {
+      .post("http://simpleapplication-env.eba-z7mdprfx.ap-southeast-2.elasticbeanstalk.com/api/product", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
