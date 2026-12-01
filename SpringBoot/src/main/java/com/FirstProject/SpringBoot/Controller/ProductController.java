@@ -47,14 +47,28 @@ public class ProductController {
         }
 
     }
-    @GetMapping("/product/{productId}/image")
-    public ResponseEntity<byte[]> getImageByProductId(@PathVariable int productId){
-        Product product = service.getProduct(productId);
-        byte[] imageFile = product.getImageData();
+    @GetMapping("/product/{id}/image")
+    public ResponseEntity<byte[]> getImageByProductId(@PathVariable Integer id) {
+
+        Product product = service.getProduct(id);
+
+        if (product == null || product.getImageData() == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        String imageType = product.getImageType();
+
+        MediaType mediaType;
+
+        if (imageType == null || imageType.isBlank()) {
+            mediaType = MediaType.APPLICATION_OCTET_STREAM;
+        } else {
+            mediaType = MediaType.parseMediaType(imageType);
+        }
 
         return ResponseEntity.ok()
-                .contentType(MediaType.valueOf(product.getImageType()))
-                .body(imageFile);
+                .contentType(mediaType)
+                .body(product.getImageData());
     }
     @PutMapping("/product/{id}")
     public ResponseEntity<String> updateProduct(@PathVariable int id, @RequestPart Product product,
